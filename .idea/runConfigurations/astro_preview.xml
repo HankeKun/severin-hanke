@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="astro preview" type="js.build_tools.npm">
+    <package-json value="$PROJECT_DIR$/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="preview" />
+    </scripts>
+    <node-interpreter value="project" />
+    <envs />
+    <method v="2">
+      <!-- Build first, so the preview always shows the current code. -->
+      <option name="RunConfigurationTask" enabled="true" run_configuration_name="astro build" run_configuration_type="js.build_tools.npm" />
+    </method>
+  </configuration>
+</component>

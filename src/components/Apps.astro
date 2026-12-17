@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import SectionHeading from "./SectionHeading.astro";
+import { apps } from "../data/site";
+import { useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Each <li> is faded in by Motion, so the hover transition lives on the inner <article>.
+// A CSS transition on the animated element itself makes it flicker (see global.css).
+---
+
+<section id="apps" class="py-20 sm:py-28">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <SectionHeading index="02" label={t("navApps")} title="SH Coding" />
+      <p class="mt-6 text-lg leading-relaxed text-muted" data-reveal>{t("shCodingDescription")}</p>
+    </div>
+
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+      {
+        apps.map((app) => (
+          <li>
+            <article
+              class="glass spotlight group flex h-full flex-col rounded-3xl p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/30"
+              data-spotlight
+            >
+              <Image
+                src={app.icon}
+                alt={`${app.name} ${t("icon")}`}
+                width={72}
+                height={72}
+                densities={[1, 2]}
+                class="size-[72px] rounded-2xl shadow-lg shadow-black/30 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3"
+              />
+              <h3 class="mt-5 text-xl font-semibold">
+                <a
+                  href={app.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="after:absolute after:inset-0 after:rounded-3xl after:content-['']"
+                >
+                  {app.name}
+                </a>
+              </h3>
+              <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-muted transition-colors group-hover:text-accent">
+                {t(app.linkLabel)}
+                <Icon name="fa6-solid:arrow-up-right-from-square" class="size-3" aria-hidden="true" />
+              </p>
+              {app.privacyPath && (
+                <a
+                  href={app.privacyPath}
+                  class="relative z-10 mt-6 inline-flex w-fit items-center gap-1.5 text-xs text-muted transition-colors hover:text-fg"
+                >
+                  <Icon name="fa6-solid:shield-halved" class="size-3" aria-hidden="true" />
+                  {t("privacyPolicy")}
+                </a>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import { privacyPages } from "../../data/site";
+
+// The privacy policies are linked from the app stores, so these URLs
+// (/SH-Coding/Poke-Manager, /SH-Coding/Countdowns) must not change.
+const texts = import.meta.glob<string>("../../content/privacy/*.html", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+export function getStaticPaths() {
+  return privacyPages.map((page) => ({ params: { app: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const html = texts[`../../content/privacy/${page.file}.html`];
+
+if (!html) {
+  throw new Error(`Missing privacy policy text: src/content/privacy/${page.file}.html`);
+}
+---
+
+<PageLayout lang="en" title={page.title}>
+  <div class="legal-text" set:html={html} />
+</PageLayout>

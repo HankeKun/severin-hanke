@@ -1,0 +1,107 @@
+---
+import { Icon } from "astro-icon/components";
+import SectionHeading from "./SectionHeading.astro";
+import { degrees } from "../data/site";
+import { useTranslations, type Lang, type UiKey } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const card = "glass spotlight flex gap-4 rounded-2xl p-5";
+const iconBox = "grid size-11 shrink-0 place-items-center rounded-xl";
+const groupTitle = "mb-4 text-sm font-semibold text-muted";
+const linkClass =
+  "font-medium text-fg underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent";
+---
+
+<section id="about" class="py-20 sm:py-28">
+  <div class="container-page">
+    <SectionHeading index="01" label={t("aboutMe")} title={t("aboutTitle")} />
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-8">
+      <div>
+        <h3 class={groupTitle}>{t("work")}</h3>
+        <ul class="grid gap-4" data-reveal-group>
+          <li class={card} data-spotlight>
+            <span class:list={[iconBox, "bg-accent/10 text-accent"]}>
+              <Icon name="fa6-solid:briefcase" class="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p class="text-sm text-muted">{t("currentEmployer")}</p>
+              <a href="https://vomatec.de/" target="_blank" rel="noopener noreferrer" class={linkClass}>
+                VOMATEC Innovations GmbH
+              </a>
+            </div>
+          </li>
+          <li class={card} data-spotlight>
+            <span class:list={[iconBox, "bg-violet/10 text-violet"]}>
+              <Icon name="fa6-solid:code" class="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p class="text-sm text-muted">{t("responsibilities")}</p>
+              <p class="font-medium">{t("appWebDevelopment")}</p>
+            </div>
+          </li>
+          <li class={card} data-spotlight>
+            <span class:list={[iconBox, "bg-teal/10 text-teal"]}>
+              <Icon name="fa6-solid:mobile-screen" class="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p class="text-sm text-muted">{t("currentProject")}</p>
+              <p class="font-medium">FLOW Crew-App</p>
+              <p class="mt-0.5 flex gap-3 text-sm">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.vomatec.crewapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={linkClass}
+                >
+                  Android
+                </a>
+                <a
+                  href="https://apps.apple.com/de/app/arigon-next-crew-app/id1613174367"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={linkClass}
+                >
+                  iOS
+                </a>
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class={groupTitle}>{t("education")}</h3>
+        <ul class="grid gap-4" data-reveal-group>
+          {
+            degrees.map((entry) => (
+              <li class={card} data-spotlight>
+                <span class:list={[iconBox, "bg-accent/10 text-accent"]}>
+                  <Icon name="fa6-solid:graduation-cap" class="size-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p class="text-sm text-muted">{entry.degree}</p>
+                  <p class="text-lg font-semibold">
+                    {entry.translateSubject ? t(entry.subject as UiKey) : entry.subject}
+                  </p>
+                  <p class="mt-0.5 inline-flex items-center gap-1.5 text-sm text-muted">
+                    <Icon name="fa6-solid:building-columns" class="size-3" aria-hidden="true" />
+                    <a href={entry.schoolUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>
+                      {entry.school}
+                    </a>
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import PrivacyPolicyDe from "../../components/legal/PrivacyPolicyDe.astro";
+import PrivacyPolicyEn from "../../components/legal/PrivacyPolicyEn.astro";
+import { langStaticPaths, useTranslations, type Lang } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return langStaticPaths();
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<PageLayout lang={lang} title={t("privacyPolicy")} path="/privacy-policy">
+  <div class="legal-text">
+    {lang === "de" ? <PrivacyPolicyDe /> : <PrivacyPolicyEn />}
+  </div>
+</PageLayout>

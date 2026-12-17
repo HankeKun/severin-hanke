@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-ink-950: #060912;
+  --color-ink-900: #0a0f1d;
+  --color-ink-800: #121a2e;
+  --color-fg: #e8edfb;
+  --color-muted: #9aa6c4;
+  --color-accent: #b3ccff;
+  --color-accent-strong: #7fa4ff;
+  --color-violet: #c4a7ff;
+  --color-teal: #6ee7d8;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-fg antialiased;
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Smooth cross-page transitions (Chrome, Edge, Safari 18.2+). Other browsers simply navigate. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+/* ---------- Reusable pieces ---------- */
+
+@utility container-page {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @variant sm {
+    padding-inline: 1.5rem;
+  }
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, #ffffff 10%, var(--color-accent) 45%, var(--color-violet) 75%, var(--color-teal));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* The gradient is only painted inside the box; with a tight line height, descenders
+     (g, p, y) and accents would be cut off without this extra room. */
+  padding-block: 0.05em 0.15em;
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--color-ink-800) 55%, transparent);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.2em] text-accent uppercase;
+}
+
+/* Card with a soft light that follows the pointer (position set in src/scripts/motion.ts). */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      320px circle at var(--x, 50%) var(--y, 0%),
+      color-mix(in oklab, var(--color-accent) 16%, transparent),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ---------- Background ---------- */
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora__blob {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  opacity: 0.45;
+  will-change: transform;
+  animation: drift 28s ease-in-out infinite alternate;
+}
+
+.aurora__blob:nth-child(1) {
+  top: -25vmax;
+  left: -15vmax;
+  background: radial-gradient(circle, #3b6fd8 0%, transparent 62%);
+}
+
+.aurora__blob:nth-child(2) {
+  top: 10vmax;
+  right: -25vmax;
+  background: radial-gradient(circle, #7b5cd6 0%, transparent 62%);
+  animation-duration: 34s;
+  animation-delay: -12s;
+}
+
+.aurora__blob:nth-child(3) {
+  bottom: -30vmax;
+  left: 15vmax;
+  background: radial-gradient(circle, #1f8f9a 0%, transparent 62%);
+  opacity: 0.3;
+  animation-duration: 40s;
+  animation-delay: -20s;
+}
+
+/* Fine dot grid, faded out towards the edges */
+.aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vmax, 4vmax, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-4vmax, 8vmax, 0) scale(0.95);
+  }
+}
+
+/* ---------- Hero entrance (pure CSS, so it starts with the first paint) ---------- */
+
+.hero-in {
+  animation: rise 0.9s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+}
+
+.hero-shimmer {
+  animation: shimmer 8s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* Rotating gradient ring around the portrait */
+.portrait-ring {
+  position: relative;
+  border-radius: 9999px;
+  padding: 3px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.portrait-ring::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, var(--color-accent), var(--color-violet), var(--color-teal), var(--color-accent));
+  animation: spin 9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.scroll-cue {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Scroll reveals (driven by Motion, see src/scripts/motion.ts) ---------- */
+
+/*
+ * Elements are only hidden while JS animations are active, so the page works without JS.
+ * Never give these elements a CSS transition on opacity or transform (e.g. Tailwind's
+ * `transition`): when Motion finishes, it writes the final value inline, which would start
+ * a transition from the hidden state and make the element flicker. Put hover transitions
+ * on an inner element instead.
+ */
+.js-anim [data-reveal],
+.js-anim [data-reveal-group] > * {
+  opacity: 0;
+}
+
+/* ---------- Legal texts (privacy policies are stored as plain HTML) ---------- */
+
+.legal-text {
+  @apply text-[0.95rem] leading-relaxed text-muted hyphens-auto wrap-break-word;
+
+  /* The generated app policies use <strong> on its own line as section heading. */
+  & strong,
+  & h2 {
+    @apply mt-8 mb-2 block text-base font-semibold text-fg;
+  }
+
+  & address {
+    @apply my-3 not-italic;
+  }
+
+  & p {
+    @apply my-3;
+  }
+
+  & ul {
+    @apply my-3 list-disc space-y-1 pl-6;
+  }
+
+  & a {
+    @apply text-accent underline decoration-accent/40 underline-offset-2 transition-colors hover:decoration-accent;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { localizePath, ui } from "../i18n/ui";
+
+// Static hosts serve one 404 page for every language, so it shows both.
+---
+
+<BaseLayout lang="en" title={ui.en.notFoundTitle} noindex>
+  <section class="container-page flex min-h-[80svh] flex-col items-center justify-center pt-24 text-center">
+    <p class="hero-in text-gradient text-8xl font-bold tracking-tight sm:text-9xl">404</p>
+    <h1 class="hero-in mt-6 text-2xl font-semibold" style="--d: 120ms">{ui.en.notFoundTitle}</h1>
+    <p class="hero-in mt-2 text-muted" style="--d: 200ms">
+      {ui.en.notFoundText}<br />
+      <span lang="de">{ui.de.notFoundText}</span>
+    </p>
+    <div class="hero-in mt-8 flex gap-3" style="--d: 320ms">
+      <a
+        href={localizePath("/", "en")}
+        class="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:-translate-y-0.5"
+      >
+        {ui.en.backHome}
+      </a>
+      <a
+        href={localizePath("/", "de")}
+        lang="de"
+        class="glass rounded-full px-5 py-2.5 text-sm font-semibold transition hover:-translate-y-0.5"
+      >
+        {ui.de.backHome}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

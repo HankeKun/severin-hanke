@@ -1,0 +1,37 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "./BaseLayout.astro";
+import { localizePath, useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  path?: string;
+  noindex?: boolean;
+}
+
+const { lang, title, path, noindex } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={title} path={path} noindex={noindex}>
+  <article class="container-page max-w-3xl pt-32 pb-20 sm:pt-36">
+    <a
+      href={localizePath("/", lang)}
+      class="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg"
+    >
+      <Icon
+        name="fa6-solid:arrow-right"
+        class="size-3 rotate-180 transition-transform group-hover:-translate-x-0.5"
+        aria-hidden="true"
+      />
+      {t("backHome")}
+    </a>
+    <h1 class="hero-in text-gradient mt-6 text-4xl font-bold tracking-tight hyphens-auto wrap-break-word sm:text-5xl">
+      {title}
+    </h1>
+    <div class="hero-in glass mt-10 rounded-3xl p-6 sm:p-10" style="--d: 120ms">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+/**
+ * Sends first-time visitors to the version in their browser language, before
+ * anything is rendered. Only used on pages of the default language (English),
+ * so the German pages and search engines (which crawl in English) are never
+ * redirected.
+ *
+ * No redirect happens when
+ * - the visitor navigates within the site (same-origin referrer),
+ * - the visitor picked a language with the switch (stored by src/scripts/language-choice.ts),
+ * - the browser prefers English or none of the supported languages.
+ */
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  /** Language to switch to, if the browser prefers it. */
+  altLang: Lang;
+  /** URL of the page in that language, may include a #hash. */
+  altHref: string;
+}
+
+const { altLang, altHref } = Astro.props;
+---
+
+<script is:inline data-alt-lang={altLang} data-alt-href={altHref}>
+  (function () {
+    try {
+      var script = document.currentScript;
+      var altLang = script.getAttribute("data-alt-lang");
+      var altHref = script.getAttribute("data-alt-href");
+      var current = document.documentElement.lang;
+      var go = function () {
+        location.replace(altHref + location.hash);
+      };
+
+      var ref = document.referrer;
+      if (ref && new URL(ref).origin === location.origin) return;
+
+      var stored = null;
+      try {
+        stored = localStorage.getItem("preferred-lang");
+      } catch (e) {}
+      if (stored === current) return;
+      if (stored === altLang) return go();
+
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < langs.length; i++) {
+        var primary = String(langs[i]).toLowerCase().split("-")[0];
+        if (primary === current) return;
+        if (primary === altLang) return go();
+      }
+    } catch (e) {}
+  })();
+</script>

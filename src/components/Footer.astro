@@ -1,0 +1,36 @@
+---
+import { Icon } from "astro-icon/components";
+import { localizePath, useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<footer class="border-t border-white/5">
+  <div
+    class="container-page flex flex-col items-center gap-3 py-8 text-sm text-muted sm:flex-row sm:justify-between"
+  >
+    <span class="text-center">© {new Date().getFullYear()} · {t("websiteCreatedBy")}</span>
+    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      <a href={localizePath("/legal-notice", lang)} class="transition-colors hover:text-fg">
+        {t("legalNotice")}
+      </a>
+      <a href={localizePath("/privacy-policy", lang)} class="transition-colors hover:text-fg">
+        {t("privacyPolicy")}
+      </a>
+      <a
+        href="https://astro.build/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 transition-colors hover:text-fg"
+      >
+        {t("builtWith")} Astro
+        <Icon name="fa6-solid:arrow-up-right-from-square" class="size-3" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</footer>

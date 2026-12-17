@@ -1,0 +1,116 @@
+---
+import OwnerAddress from "./OwnerAddress.astro";
+import { appPrivacyLinks, contactEmail } from "../../data/site";
+---
+
+<p>Last updated: November 2026</p>
+
+<h2>1. Controller</h2>
+<p>The controller responsible for processing personal data on this website is:</p>
+<OwnerAddress lang="en" />
+<p>Email: <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+
+<h2>2. Overview</h2>
+<p>
+  This website is a static site without user accounts, contact forms, advertising, or analytics and tracking tools.
+  Fonts, images, and scripts are loaded directly from this website, not from third parties. Personal data is only
+  processed as far as technically necessary to provide and secure the website, or when you contact me yourself.
+</p>
+
+<h2>3. Hosting via Cloudflare Pages</h2>
+<p>
+  This website is published via Cloudflare Pages. The provider is Cloudflare, Inc., 101 Townsend St., San Francisco,
+  CA 94107, USA ("Cloudflare"). Cloudflare delivers the website through a worldwide network of data centers (content
+  delivery network).
+</p>
+<p>When you visit the website, Cloudflare processes in particular the following data:</p>
+<ul>
+  <li>IP address</li>
+  <li>date and time of access</li>
+  <li>requested page or file</li>
+  <li>previously visited page (referrer)</li>
+  <li>browser, operating system, and device type (user agent)</li>
+</ul>
+<p>
+  This processing serves to deliver the website and to keep it stable and secure, in particular to defend against
+  attacks and abusive access. For this purpose, Cloudflare may run a security script in your browser and set
+  technically necessary cookies, for example to detect automated access. In addition, your browser may send reports
+  about network errors to Cloudflare (Network Error Logging).
+</p>
+<p>
+  The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is to provide the website securely, quickly, and
+  reliably. Where information is stored on or read from your device in the process, this is permitted under Section
+  25(2) No. 2 of the German Telecommunications Digital Services Data Protection Act (TDDDG), as it is strictly
+  necessary to provide the website.
+</p>
+<p>
+  Cloudflare processes the data as a processor on the basis of a data processing agreement (Art. 28 GDPR). Data may be
+  transferred to the USA in the process. Cloudflare is certified under the EU-U.S. Data Privacy Framework, which is
+  covered by an adequacy decision of the European Commission (Art. 45 GDPR). In addition, the data processing
+  agreement includes the European Commission's standard contractual clauses.
+</p>
+<p>
+  For more information, see{" "}
+  <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer"
+    >Cloudflare's privacy policy</a
+  >.
+</p>
+
+<h2>4. Storing your language choice</h2>
+<p>
+  On your first visit, the language setting of your browser is read to show the matching language version. This
+  information is neither stored nor transmitted.
+</p>
+<p>
+  If you choose a language with the DE/EN switch, this choice is saved in your browser's local storage under the entry
+  "preferred-lang", so the website appears in the chosen language on later visits. The entry stays on your device and
+  is not transmitted to me. The legal basis is Section 25(2) No. 2 TDDDG, as storing it is necessary for the function
+  you requested. You can delete the entry at any time in your browser settings.
+</p>
+
+<h2>5. Contact by email</h2>
+<p>
+  If you send me an email, I process your email address and the content of your message to answer your request. The
+  legal basis is Art. 6(1)(b) GDPR if your request aims at a contract, otherwise Art. 6(1)(f) GDPR (legitimate interest
+  in answering requests). The data is deleted as soon as it is no longer needed to handle your request, unless
+  statutory retention obligations apply.
+</p>
+
+<h2>6. Links to other websites</h2>
+<p>
+  This website contains links to external services such as GitHub, LinkedIn, Instagram, Threads, YouTube, and X, as
+  well as to the websites and store listings of my apps. No content of these providers is embedded. Data is only
+  transferred when you click a link. From then on, the privacy policy of the respective provider applies.
+</p>
+
+<h2>7. Your rights</h2>
+<p>You have the following rights regarding your personal data:</p>
+<ul>
+  <li>access (Art. 15 GDPR)</li>
+  <li>rectification (Art. 16 GDPR)</li>
+  <li>erasure (Art. 17 GDPR)</li>
+  <li>restriction of processing (Art. 18 GDPR)</li>
+  <li>data portability (Art. 20 GDPR)</li>
+  <li>objection to processing based on Art. 6(1)(f) GDPR (Art. 21 GDPR)</li>
+</ul>
+<p>
+  To exercise these rights, contact me at the email address above. You also have the right to lodge a complaint with a
+  data protection supervisory authority (Art. 77 GDPR).
+</p>
+
+<h2>8. Privacy policies of my apps</h2>
+<p>My apps have their own privacy policies:</p>
+<ul>
+  {
+    appPrivacyLinks.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {link.title}
+        </a>
+      </li>
+    ))
+  }
+</ul>

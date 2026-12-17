@@ -1,0 +1,78 @@
+---
+import { Picture } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import portrait from "../assets/portrait.webp";
+import { useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="top" class="relative flex min-h-[92svh] items-center pt-24 pb-16">
+  <div class="container-page grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
+    <div class="hero-in relative mx-auto md:mx-0" style="--d: 0ms">
+      <div class="absolute inset-0 -z-10 scale-110 rounded-full bg-accent/25 blur-3xl" aria-hidden="true"></div>
+      <div class="portrait-ring">
+        <Picture
+          src={portrait}
+          alt="Severin Hanke"
+          widths={[200, 280, 400, 512]}
+          sizes="(min-width: 768px) 280px, 200px"
+          formats={["avif"]}
+          fallbackFormat="webp"
+          loading="eager"
+          fetchpriority="high"
+          class="block size-[200px] rounded-full object-cover md:size-[280px]"
+        />
+      </div>
+    </div>
+
+    <div class="text-center md:text-left">
+      <p class="hero-in eyebrow" style="--d: 120ms">{t("heroGreeting")}</p>
+      <h1
+        class="hero-in hero-shimmer text-gradient mt-3 text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl lg:text-7xl"
+        style="--d: 200ms"
+      >
+        Severin Hanke
+      </h1>
+      <p class="hero-in mt-5 text-lg text-muted sm:text-xl" style="--d: 320ms">
+        {t("appDeveloper")}
+      </p>
+
+      <div class="hero-in mt-8 flex flex-wrap justify-center gap-3 md:justify-start" style="--d: 440ms">
+        <a
+          href="#apps"
+          class="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink-950 shadow-lg shadow-accent/20 transition hover:-translate-y-0.5 hover:shadow-accent/40"
+        >
+          {t("ctaApps")}
+          <Icon
+            name="fa6-solid:arrow-right"
+            class="size-3.5 transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </a>
+        <a
+          href="#links"
+          class="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-accent/40"
+        >
+          {t("ctaContact")}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <a
+    href="#about"
+    class="hero-in absolute bottom-6 left-1/2 -translate-x-1/2 text-muted transition-colors hover:text-fg"
+    style="--d: 900ms"
+    aria-label={t("scrollDown")}
+  >
+    <span class="scroll-cue block">
+      <Icon name="fa6-solid:arrow-down" class="size-4" aria-hidden="true" />
+    </span>
+  </a>
+</section>

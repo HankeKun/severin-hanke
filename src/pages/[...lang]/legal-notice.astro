@@ -1,0 +1,33 @@
+---
+import { Icon } from "astro-icon/components";
+import PageLayout from "../../layouts/PageLayout.astro";
+import OwnerAddress from "../../components/legal/OwnerAddress.astro";
+import { contactEmail } from "../../data/site";
+import { langStaticPaths, useTranslations, type Lang } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return langStaticPaths();
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<PageLayout lang={lang} title={t("legalNotice")} path="/legal-notice">
+  <div class="grid gap-10 sm:grid-cols-2">
+    <section>
+      <h2 class="eyebrow">{t("address")}</h2>
+      <OwnerAddress lang={lang} class="mt-4 leading-relaxed" />
+    </section>
+    <section>
+      <h2 class="eyebrow">{t("contact")}</h2>
+      <a
+        href={`mailto:${contactEmail}`}
+        class="mt-4 inline-flex items-center gap-2 underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+      >
+        <Icon name="fa6-regular:envelope" class="size-4 text-accent" aria-hidden="true" />
+        {contactEmail}
+      </a>
+    </section>
+  </div>
+</PageLayout>

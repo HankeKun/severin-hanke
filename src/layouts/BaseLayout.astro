@@ -1,0 +1,102 @@
+---
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import LanguageDetect from "../components/LanguageDetect.astro";
+import { defaultLang, languages, localizePath, otherLang, useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Root-relative path without language prefix. Set it for pages that exist in every language. */
+  path?: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description, path, noindex = false } = Astro.props;
+const t = useTranslations(lang);
+
+const pageTitle = title ? `${title} · Severin Hanke` : t("metaTitle");
+const pageDescription = description ?? t("metaDescription");
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/MangaSeverin-512.png", Astro.site);
+// Language detection only runs on default-language pages that exist in the other language too.
+const detectLang = path && lang === defaultLang ? otherLang(lang) : undefined;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    {path && detectLang && <LanguageDetect altLang={detectLang} altHref={localizePath(path, detectLang)} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {
+      path &&
+        (Object.keys(languages) as Lang[]).map((l) => (
+          <link rel="alternate" hreflang={l} href={new URL(localizePath(path, l), Astro.site)} />
+        ))
+    }
+    {path && <link rel="alternate" hreflang="x-default" href={new URL(localizePath(path, defaultLang), Astro.site)} />}
+
+    <meta name="theme-color" content="#060912" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/MangaSeverin-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"} />
+    <meta name="twitter:card" content="summary" />
+
+    <script is:inline>
+      // Hide reveal elements only when animations will actually run. If the
+      // animation script does not load in time, show everything again.
+      (() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const root = document.documentElement;
+        root.classList.add("js-anim");
+        setTimeout(() => {
+          if (!window.__motionReady) root.classList.remove("js-anim");
+        }, 2500);
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-ink-950"
+    >
+      {t("skipToContent")}
+    </a>
+
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora__blob"></div>
+      <div class="aurora__blob"></div>
+      <div class="aurora__blob"></div>
+    </div>
+
+    <Header lang={lang} path={path} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+
+    <script>
+      import "../scripts/motion";
+      import "../scripts/language-choice";
+    </script>
+  </body>
+</html>

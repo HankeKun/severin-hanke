@@ -1,0 +1,62 @@
+---
+import { localizePath, otherLang, useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  /** Path of the current page without language prefix, if the page exists in both languages. */
+  path?: string;
+}
+
+const { lang, path } = Astro.props;
+const t = useTranslations(lang);
+const home = localizePath("/", lang);
+const switchTo = otherLang(lang);
+
+const nav = [
+  { id: "about", label: t("navAbout") },
+  { id: "apps", label: t("navApps") },
+  { id: "links", label: t("navLinks") },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-40 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4">
+  <nav
+    class="glass mx-auto flex max-w-xl items-center justify-between gap-0.5 rounded-full py-1.5 pr-1.5 pl-2 shadow-lg shadow-black/20"
+  >
+    <a
+      href={home}
+      class="grid size-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-accent to-violet text-sm font-bold text-ink-950 transition-transform hover:scale-105"
+      aria-label={t("homepage")}
+    >
+      SH
+    </a>
+
+    <ul class="flex items-center gap-0.5 text-sm sm:gap-1">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={`${home}#${item.id}`}
+              data-nav={item.id}
+              class="rounded-full px-2 py-2 text-muted transition-colors hover:text-fg data-[active]:bg-white/8 data-[active]:text-fg min-[360px]:px-2.5 sm:px-4"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a
+      href={localizePath(path ?? "/", switchTo)}
+      hreflang={switchTo}
+      lang={switchTo}
+      data-lang-switch={switchTo}
+      class="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 text-xs font-semibold tracking-wide text-muted uppercase transition-colors hover:border-accent/50 hover:text-fg"
+      aria-label={t("switchLanguage")}
+      title={t("switchLanguage")}
+    >
+      {switchTo}
+    </a>
+  </nav>
+</header>

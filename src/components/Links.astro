@@ -1,0 +1,63 @@
+---
+import { getImage } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import SectionHeading from "./SectionHeading.astro";
+import pokeball from "../assets/pokeball.webp";
+import { socialLinks } from "../data/site";
+import { useTranslations, type Lang, type UiKey } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// The Pokéball is a white bitmap. Used as a mask it is filled with the current
+// text color, so it matches the social media icons (also on hover).
+// 60px covers the 20px icon on displays up to 3x pixel density.
+const pokeballMask = await getImage({ src: pokeball, width: 60, height: 60, format: "webp" });
+---
+
+<section id="links" class="py-20 sm:py-28">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <SectionHeading index="03" label={t("navLinks")} title={t("contact")} />
+      <p class="mt-6 text-lg leading-relaxed text-muted" data-reveal>{t("linksIntro")}</p>
+    </div>
+
+    <ul class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" data-reveal-group>
+      {
+        socialLinks.map((link) => {
+          const label = link.translate ? t(link.label as UiKey) : link.label;
+          const external = !link.href.startsWith("mailto:");
+          return (
+            <li class="min-w-0">
+              <a
+                href={link.href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                class="glass spotlight group flex h-full items-center gap-3 rounded-2xl px-4 py-4 text-sm font-medium transition duration-300 hover:-translate-y-0.5 hover:border-accent/30 sm:text-base"
+                data-spotlight
+              >
+                {link.icon ? (
+                  <Icon
+                    name={link.icon}
+                    class="size-5 shrink-0 text-muted transition duration-300 group-hover:scale-110 group-hover:text-accent"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <span
+                    class="size-5 shrink-0 bg-current text-muted transition duration-500 group-hover:rotate-[360deg] group-hover:text-accent"
+                    style={{ mask: `url(${pokeballMask.src}) center / contain no-repeat` }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span class="min-w-0 hyphens-auto wrap-anywhere">{label}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
